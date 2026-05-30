@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Автосервисы</title>
+
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+
+    <section>
+
+        <h2>Автосервисы</h2>
+
+        <form method="get"
+              action="/stations">
+
+            <label>Минимальный рейтинг</label>
+
+            <select name="minRating">
+
+                <option value=""
+                        th:selected="${minRating == null}">
+                    Все
+                </option>
+
+                <option value="4.0"
+                        th:selected="${minRating != null and minRating == 4.0}">
+                    4.0+
+                </option>
+
+                <option value="4.5"
+                        th:selected="${minRating != null and minRating == 4.5}">
+                    4.5+
+                </option>
+
+                <option value="4.8"
+                        th:selected="${minRating != null and minRating == 4.8}">
+                    4.8+
+                </option>
+
+            </select>
+
+            <button type="submit">
+                Применить
+            </button>
+
+        </form>
+
+        <p>
+            Определённый город:
+            <strong th:text="${city}"></strong>
+        </p>
+
+        <div th:if="${stations.isEmpty()}">
+            <p>
+                В вашем городе пока нет автосервисов в нашей базе.
+            </p>
+
+            <a class="button" href="/">
+                На главную
+            </a>
+        </div>
+
+        <div class="cards-grid"
+             th:if="${!stations.isEmpty()}">
+
+            <div class="station-card"
+                 th:each="station : ${stations}">
+
+                <h3 th:text="${station.name}"></h3>
+
+                <p>
+                    Город:
+                    <span th:text="${station.city}"></span>
+                </p>
+
+                <p>
+                    Адрес:
+                    <span th:text="${station.address}"></span>
+                </p>
+
+                <p>
+                    Рейтинг:
+                    <span th:text="${station.rating}"></span>
+                </p>
+
+                <div class="categories">
+                    <span class="category-badge"
+                          th:each="category : ${station.categories}"
+                          th:text="${category.name}">
+                    </span>
+                </div>
+
+                <a class="button"
+                   th:href="@{/stations/{id}(id=${station.id})}">
+                    Подробнее
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+<script src="/js/nav.js"></script>
+
+</body>
+</html>

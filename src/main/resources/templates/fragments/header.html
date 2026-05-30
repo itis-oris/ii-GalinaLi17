@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<body>
+
+<header th:fragment="header">
+
+    <h1>FixWay</h1>
+
+    <nav>
+
+        <a href="/">Главная</a>
+
+        <a href="/stations">
+            Автосервисы
+        </a>
+
+        <a sec:authorize="isAuthenticated()"
+           href="/cars">
+            Мои автомобили
+        </a>
+
+        <a sec:authorize="isAuthenticated()"
+           href="/appointments">
+            Мои записи
+        </a>
+
+        <a sec:authorize="!isAuthenticated()"
+           href="/login">
+            Войти
+        </a>
+
+        <a sec:authorize="!isAuthenticated()"
+           href="/register">
+            Регистрация
+        </a>
+
+        <a sec:authorize="isAuthenticated()"
+           href="/profile">
+            Профиль
+        </a>
+
+        <a sec:authorize="hasRole('ADMIN')"
+           href="/admin/stations">
+            Админка
+        </a>
+
+    </nav>
+
+</header>
+
+
+</body>
+</html>

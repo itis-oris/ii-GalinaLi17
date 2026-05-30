@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${station.name}">Автосервис</title>
+
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+
+    <section>
+
+        <h2 th:text="${station.name}"></h2>
+
+        <p>
+            Город:
+            <span th:text="${station.city}"></span>
+        </p>
+
+        <p>
+            Адрес:
+            <span th:text="${station.address}"></span>
+        </p>
+
+        <p>
+            Рейтинг:
+            <span th:text="${station.rating}"></span>
+        </p>
+
+        <h3>Услуги</h3>
+
+        <div class="categories">
+            <span class="category-badge"
+                  th:each="category : ${station.categories}"
+                  th:text="${category.name}">
+            </span>
+        </div>
+
+        <a class="button" href="/stations">
+            Назад к списку
+        </a>
+
+    </section>
+
+</main>
+
+<script src="//nav.js"></script>
+
+</body>
+</html>

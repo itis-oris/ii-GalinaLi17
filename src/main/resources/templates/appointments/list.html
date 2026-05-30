@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Мои записи</title>
+
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <section>
+        <h2>Мои записи</h2>
+
+        <a class="button" href="/appointments/new">
+            Записаться в автосервис
+        </a>
+
+        <div class="cards-grid"
+             th:if="${!appointments.isEmpty()}">
+
+            <div class="station-card"
+                 th:each="appointment : ${appointments}">
+
+                <h3 th:text="${appointment.station.name}"></h3>
+
+                <p>
+                    Автомобиль:
+                    <span th:text="${appointment.car.brand}"></span>
+                    <span th:text="${appointment.car.model}"></span>
+                </p>
+
+                <p>
+                    Дата:
+                    <span th:text="${appointment.appointmentDate}"></span>
+                </p>
+
+                <p>
+                    Время:
+                    <span th:text="${appointment.appointmentTime}"></span>
+                </p>
+
+                <p>
+                    Статус:
+                    <span th:text="${appointment.status}"></span>
+                </p>
+
+            </div>
+
+        </div>
+
+        <p th:if="${appointments.isEmpty()}">
+            У вас пока нет записей.
+        </p>
+    </section>
+</main>
+
+<script src="/js/nav.js"></script>
+
+</body>
+</html>

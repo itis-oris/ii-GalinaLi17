@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Профиль</title>
+
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+
+    <section>
+
+        <h2>Личный кабинет</h2>
+
+        <p>
+            Вы вошли как:
+            <strong th:text="${email}"></strong>
+        </p>
+
+        <form method="post"
+              th:action="@{/logout}">
+
+            <button type="submit">
+                Выйти
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+<script src="/js/nav.js"></script>
+
+</body>
+</html>

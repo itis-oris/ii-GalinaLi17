@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>AutoService Finder</title>
+
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <section class="home-card">
+
+        <div>
+            <h2>Поиск автосервиса в вашем городе</h2>
+
+            <p class="home-description">
+                FixWay помогает найти подходящий автосервис,
+                добавить свой автомобиль и записаться на обслуживание.
+            </p>
+
+            <a class="button" href="/stations">
+                Найти автосервис
+            </a>
+        </div>
+
+        <img class="home-image"
+             src="/images/img.png"
+             alt="Автомобиль">
+
+    </section>
+</main>
+<script src="/js/nav.js"></script>
+
+</body>
+</html>

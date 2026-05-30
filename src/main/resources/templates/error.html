@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ошибка</title>
+
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <section>
+        <h2>Произошла ошибка</h2>
+
+        <p>
+            Код ошибки:
+            <strong th:text="${status}"></strong>
+        </p>
+
+        <p>
+            Сообщение:
+            <span th:text="${error}"></span>
+        </p>
+
+        <a class="button" href="/">
+            На главную
+        </a>
+    </section>
+</main>
+
+<script src="/js/nav.js"></script>
+
+</body>
+</html>
